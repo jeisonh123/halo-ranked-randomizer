@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1420">
+  <meta name="description" content="Generador aleatorio de mapas y modos para Halo Infinite Ranked Arena 4v4.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/icon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <title>Halo Infinite · Ranked Arena Randomizer</title>
+</head>
+<body>
+  <div class="noise"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="brand-copy">
+        <p class="eyebrow">HALO INFINITE</p>
+        <h1>RANKED ARENA <span>RANDOMIZER</span></h1>
+      </div>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">MATCH CONFIGURATION // 4V4</p>
+      <h2>Define la serie.<br><em>Que comience el combate.</em></h2>
+      <p class="intro-copy">Un sorteo aleatorio de equipo creador, bases y modos de Ranked Arena.</p>
+    </section>
+
+    <section class="creator-panel" aria-label="Configuración de la serie">
+      <div class="creator-label">
+        <span class="status-dot"></span>
+        <span>EQUIPO QUE CREA LA PARTIDA</span>
+      </div>
+      <div class="team-result" id="teamResult" aria-live="polite">
+        <span class="team-icon">?</span>
+        <span class="team-name">PENDIENTE</span>
+      </div>
+      <div class="series-meta">
+        <span><b>4v4</b> JUGADORES</span>
+        <span class="meta-separator"></span>
+        <span><b>BO3</b> MEJOR DE 3</span>
+        <span class="meta-separator"></span>
+        <span><b>5</b> OPCIONES</span>
+      </div>
+    </section>
+
+    <section class="draw-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ROTACIÓN ALEATORIA</p>
+          <h2>MAPAS <span>&</span> MODOS</h2>
+        </div>
+        <p class="section-note">5 mapas distintos<br>1 modo por mapa</p>
+      </div>
+      <div id="results" class="map-grid" aria-live="polite">
+        <div class="empty-state">
+          <div class="crosshair">⌖</div>
+          <p>EL SORTEO ESTÁ LISTO</p>
+          <span>Genera una combinación para revelar las cinco opciones.</span>
+        </div>
+      </div>
+      <button id="drawButton" class="draw-button" type="button">
+        <span class="button-symbol">⟳</span>
+        <span>GENERAR SORTEO</span>
+        <span class="button-arrow">↗</span>
+      </button>
+      <button id="shareButton" class="share-button" type="button" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l6-1.6A11.8 11.8 0 0 0 20.5 3.5ZM12 21a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.5.9.9-3.4-.2-.4A9.8 9.8 0 1 1 12 21Zm5.4-7.3c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2-.8.9-.9 1.1-.3.2-.6.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5s-.7-1.7-1-2.3c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.1-1.4s-.2-.2-.5-.4Z"/></svg>
+        <span>COMPARTIR POR WHATSAPP</span>
+      </button>
+      <p class="draw-hint">Cada sorteo selecciona 5 bases sin repetir.</p>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-line"></div>
+      <p>HALO INFINITE <span>·</span> RANKED ARENA</p>
+      <p class="credit">Aplicación creada por <strong>wWizardXx</strong></p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
