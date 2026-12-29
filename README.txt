@@ -43,7 +43,7 @@ La aplicación usa la tabla `public.draws` ya creada en Supabase. Debe tener las
 - El botón de imagen comparte un PNG cuando el navegador lo permite; de lo contrario lo descarga.
 
 ## Imágenes de mapas
-Las tarjetas cargan imágenes locales desde assets/maps usando los nombres exactos: Lattice.jpg, Solitude.png, Live Fire.jpg, Empyrean.png, Streets.jpg, Vacancy.jpg, Recharge.jpg y Aquarius.jpg. La vista previa social de WhatsApp usa una imagen OG estática (Solitude.png), porque GitHub Pages/HTML estático no puede generar metadatos distintos por sorteo para los rastreadores que no ejecutan JavaScript. Para que WhatsApp la lea, og:image debe resolverse a una URL absoluta pública al desplegar el sitio; algunos rastreadores no aceptan rutas relativas.
+Las tarjetas intentan cargar capturas externas. Si una fuente no responde, se muestra la miniatura SVG local de respaldo. Las imágenes pertenecen a sus respectivos titulares y se enlazan desde sus fuentes originales.
 
 
 ACTUALIZACIÓN
