@@ -1,6 +1,6 @@
-const CACHE_NAME = "halo-ranked-randomizer-v1";
+const CACHE_NAME = "halo-ranked-randomizer-v2";
 const CORE_ASSETS = [
-  "./", "./index.html", "./styles.css", "./app.js", "./manifest.json",
+  "./", "./index.html", "./styles.css", "./app.js", "./config.js", "./manifest.json",
   "./assets/icons/icon.svg",
   "./assets/maps/aqua.svg", "./assets/maps/argyle.svg", "./assets/maps/empyrean.svg",
   "./assets/maps/lattice.svg", "./assets/maps/livefire.svg", "./assets/maps/recharge.svg",
@@ -21,6 +21,8 @@ self.addEventListener("activate", event => {
 
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
+  // Never cache API responses: history and individual draws must always be current.
+  if (new URL(event.request.url).origin !== self.location.origin) return;
   event.respondWith(
     caches.match(event.request).then(cached => cached || fetch(event.request).then(response => {
       const copy = response.clone();
