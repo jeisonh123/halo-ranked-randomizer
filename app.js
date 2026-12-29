@@ -1,7 +1,7 @@
 const MAPS = [
   {
     name: "Lattice",
-    image: "assets/maps/lattice.jpg",
+    image: "assets/maps/Lattice.jpg",
     fallback: null,
     modes: [
       { name: "King of the Hill", key: "king-of-the-hill" },
@@ -10,7 +10,7 @@ const MAPS = [
   },
   {
     name: "Solitude",
-    image: "assets/maps/solitude.png",
+    image: "assets/maps/Solitude.png",
     fallback: null,
     modes: [
       { name: "King of the Hill", key: "king-of-the-hill" },
@@ -19,7 +19,7 @@ const MAPS = [
   },
   {
     name: "Live Fire",
-    image: "assets/maps/livefire.jpg",
+    image: "assets/maps/Live Fire.jpg",
     fallback: null,
     modes: [
       { name: "Slayer", key: "slayer" },
@@ -30,13 +30,13 @@ const MAPS = [
   },
   {
     name: "Empyrean",
-    image: "assets/maps/empyrean.png",
+    image: "assets/maps/Empyrean.png",
     fallback: null,
     modes: [{ name: "Capture the Flag (3 Captures)", key: "capture-the-flag" }]
   },
   {
     name: "Streets",
-    image: "assets/maps/streets.jpg",
+    image: "assets/maps/Streets.jpg",
     fallback: null,
     modes: [
       { name: "Oddball", key: "oddball" },
@@ -47,7 +47,7 @@ const MAPS = [
   },
   {
     name: "Vacancy",
-    image: "assets/maps/vacancy.jpg",
+    image: "assets/maps/Vacancy.jpg",
     fallback: null,
     modes: [
       { name: "Slayer", key: "slayer" },
@@ -57,7 +57,7 @@ const MAPS = [
   },
   {
     name: "Recharge",
-    image: "assets/maps/recharge.jpg",
+    image: "assets/maps/Recharge.jpg",
     fallback: null,
     modes: [
       { name: "Slayer", key: "slayer" },
@@ -68,7 +68,7 @@ const MAPS = [
   },
   {
     name: "Aquarius",
-    image: "assets/maps/aqua.jpg",
+    image: "assets/maps/Aquarius.jpg",
     fallback: null,
     modes: [{ name: "Capture the Flag (5 Captures)", key: "capture-the-flag" }]
   }
@@ -177,7 +177,7 @@ function renderDraw(draw) {
     return `
       <article class="map-card" style="animation-delay:${index * 65}ms">
         <div class="map-visual">
-          <img src="${image}" alt="Halo Infinite map ${item.name}" loading="${index > 2 ? "lazy" : "eager"}" onerror="this.style.display='none'">
+          <img src="${image}" alt="Mapa ${item.name} · Halo Infinite Ranked Arena" loading="${index > 2 ? "lazy" : "eager"}" onerror="this.style.display='none'">
           <span class="map-number">OPTION 0${index + 1}</span>
         </div>
         <div class="map-info">

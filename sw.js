@@ -1,4 +1,4 @@
-const CACHE_NAME = "halo-ranked-randomizer-v3";
+const CACHE_NAME = "halo-ranked-randomizer-v4";
 const CORE_ASSETS = [
   "./", "./index.html", "./styles.css", "./app.js", "./config.js", "./manifest.json",
   "./assets/icons/icon.svg"
