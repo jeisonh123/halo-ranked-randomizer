@@ -1,10 +1,7 @@
-const CACHE_NAME = "halo-ranked-randomizer-v2";
+const CACHE_NAME = "halo-ranked-randomizer-v3";
 const CORE_ASSETS = [
   "./", "./index.html", "./styles.css", "./app.js", "./config.js", "./manifest.json",
-  "./assets/icons/icon.svg",
-  "./assets/maps/aqua.svg", "./assets/maps/argyle.svg", "./assets/maps/empyrean.svg",
-  "./assets/maps/lattice.svg", "./assets/maps/livefire.svg", "./assets/maps/recharge.svg",
-  "./assets/maps/solitude.svg", "./assets/maps/streets.svg", "./assets/maps/vacancy.svg"
+  "./assets/icons/icon.svg"
 ];
 
 self.addEventListener("install", event => {

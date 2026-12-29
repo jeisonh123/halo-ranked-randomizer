@@ -1,8 +1,8 @@
 const MAPS = [
   {
     name: "Lattice",
-    image: "https://support.halowaypoint.com/hc/article_attachments/39983188379924",
-    fallback: "assets/maps/lattice.svg",
+    image: "assets/maps/lattice.jpg",
+    fallback: null,
     modes: [
       { name: "King of the Hill", key: "king-of-the-hill" },
       { name: "Oddball", key: "oddball" }
@@ -10,8 +10,8 @@ const MAPS = [
   },
   {
     name: "Solitude",
-    image: "https://clan.akamai.steamstatic.com/images/38365036/2e19a2fb4d1d5ad28acec56af1b8d8c08598afd4.png",
-    fallback: "assets/maps/solitude.svg",
+    image: "assets/maps/solitude.png",
+    fallback: null,
     modes: [
       { name: "King of the Hill", key: "king-of-the-hill" },
       { name: "Slayer", key: "slayer" }
@@ -19,8 +19,8 @@ const MAPS = [
   },
   {
     name: "Live Fire",
-    image: "https://wiki.halo.fr/images/d/d6/HINF-Live_Fire_map_01.jpg",
-    fallback: "assets/maps/livefire.svg",
+    image: "assets/maps/livefire.jpg",
+    fallback: null,
     modes: [
       { name: "Slayer", key: "slayer" },
       { name: "King of the Hill", key: "king-of-the-hill" },
@@ -30,14 +30,14 @@ const MAPS = [
   },
   {
     name: "Empyrean",
-    image: "https://support.halowaypoint.com/hc/article_attachments/11375437244564",
-    fallback: "assets/maps/empyrean.svg",
+    image: "assets/maps/empyrean.png",
+    fallback: null,
     modes: [{ name: "Capture the Flag (3 Captures)", key: "capture-the-flag" }]
   },
   {
     name: "Streets",
-    image: "https://cdn.mos.cms.futurecdn.net/v2/t%3A0%2Cl%3A560%2Ccw%3A1440%2Cch%3A1440%2Cq%3A80%2Cw%3A1440/9gDpoesQ56cFLKnFMG5UPH.jpg",
-    fallback: "assets/maps/streets.svg",
+    image: "assets/maps/streets.jpg",
+    fallback: null,
     modes: [
       { name: "Oddball", key: "oddball" },
       { name: "Slayer", key: "slayer" },
@@ -47,8 +47,8 @@ const MAPS = [
   },
   {
     name: "Vacancy",
-    image: "https://d1lss44hh2trtw.cloudfront.net/resize?sign=FTYLWEduB7_8EiBo3fZZFKLSI0InyLavWhWIjPkkOvU&type=webp&url=https%3A%2F%2Fshacknews-www.s3.amazonaws.com%2Fassets%2Feditorial%2F2025%2F11%2Fhalo-infinite-vacancy-005.jpg&width=986",
-    fallback: "assets/maps/vacancy.svg",
+    image: "assets/maps/vacancy.jpg",
+    fallback: null,
     modes: [
       { name: "Slayer", key: "slayer" },
       { name: "Oddball", key: "oddball" },
@@ -57,8 +57,8 @@ const MAPS = [
   },
   {
     name: "Recharge",
-    image: "https://cdn.mos.cms.futurecdn.net/E3h6iC4xHJXf8EASKwdJFP.jpg",
-    fallback: "assets/maps/recharge.svg",
+    image: "assets/maps/recharge.jpg",
+    fallback: null,
     modes: [
       { name: "Slayer", key: "slayer" },
       { name: "Strongholds", key: "strongholds" },
@@ -68,8 +68,8 @@ const MAPS = [
   },
   {
     name: "Aquarius",
-    image: "https://wiki.halo.fr/images/2/2f/HINF-Aquarius_map_01_%28Tyler_Feddeler%29.jpg",
-    fallback: "assets/maps/aqua.svg",
+    image: "assets/maps/aqua.jpg",
+    fallback: null,
     modes: [{ name: "Capture the Flag (5 Captures)", key: "capture-the-flag" }]
   }
 ];
@@ -173,12 +173,11 @@ function renderDraw(draw) {
   renderTeam(draw.team);
   results.innerHTML = draw.maps.map((item, index) => {
     const map = MAPS.find(entry => entry.name === item.name);
-    const fallback = map ? map.fallback : "assets/maps/lattice.svg";
-    const image = map ? map.image : fallback;
+    const image = map ? map.image : "";
     return `
       <article class="map-card" style="animation-delay:${index * 65}ms">
         <div class="map-visual">
-          <img src="${image}" alt="Halo Infinite map ${item.name}" loading="${index > 2 ? "lazy" : "eager"}" onerror="this.onerror=null;this.src='${fallback}'">
+          <img src="${image}" alt="Halo Infinite map ${item.name}" loading="${index > 2 ? "lazy" : "eager"}" onerror="this.style.display='none'">
           <span class="map-number">OPTION 0${index + 1}</span>
         </div>
         <div class="map-info">
@@ -234,22 +233,28 @@ async function drawSeries() {
 
 drawButton.addEventListener("click", drawSeries);
 
-shareButton.addEventListener("click", () => {
-  if (!latestDraw || !latestDraw.id) return;
-  const link = getDrawUrl(latestDraw);
+function buildShareMessage(draw = latestDraw) {
+  if (!draw) return "";
+  const link = getDrawUrl(draw);
   const lines = [
     "⚔️ HALO INFINITE · RANKED ARENA",
     "MATCH RANDOMIZER · 4v4 · BEST OF 3",
     "",
-    `Equipo que crea la partida: ${latestDraw.team}`,
+    `Equipo que crea la partida: ${draw.team}`,
     "",
-    ...latestDraw.maps.map((item, index) => `${index + 1}. ${item.name} — ${item.mode}`),
+    ...draw.maps.map((item, index) => `${index + 1}. ${item.name} — ${item.mode}`),
     "",
-    "Enlace de este sorteo específico:",
+    "Ver sorteo:",
     link,
     "Creado por wWizardXx"
   ];
-  window.open(`https://wa.me/?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener,noreferrer");
+  return lines.join("\n");
+}
+
+shareButton.addEventListener("click", () => {
+  if (!latestDraw || !latestDraw.id) return;
+  const shareText = buildShareMessage(latestDraw);
+  window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, "_blank", "noopener,noreferrer");
 });
 
 copyLinkButton.addEventListener("click", async () => {
@@ -328,7 +333,7 @@ async function createResultImage() {
 
   const loadedMaps = await Promise.all(latestDraw.maps.map(item => {
     const map = MAPS.find(entry => entry.name === item.name);
-    return loadCanvasImage(map ? map.image : "", map ? map.fallback : "assets/maps/lattice.svg");
+    return loadCanvasImage(map ? map.image : "", null);
   }));
 
   latestDraw.maps.forEach((item, index) => {
@@ -354,27 +359,16 @@ async function createResultImage() {
     ctx.fillText(item.mode, 395, y + 151);
   });
 
-  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&format=png&data=${encodeURIComponent(link)}`;
-  const qr = await loadCanvasImage(qrUrl, null);
   const footerY = 1510;
   ctx.fillStyle = "#f2f7fa";
   ctx.font = "bold 29px Arial";
-  ctx.fillText("ENLACE DE ESTE SORTEO", 82, footerY);
+  ctx.fillText("VER SORTEO", 82, footerY);
   ctx.fillStyle = "#9beaff";
   ctx.font = "20px Arial";
-  const displayLink = link.length > 76 ? `${link.slice(0, 73)}...` : link;
-  ctx.fillText(displayLink, 82, footerY + 43);
-  ctx.fillStyle = "#c4d5df";
-  ctx.font = "22px Arial";
-  ctx.fillText("Escanea el código QR para abrir este resultado", 82, footerY + 91);
-  if (qr) drawCoverImage(ctx, qr, 850, footerY - 8, 240, 240);
-  else {
-    ctx.fillStyle = "#20394c";
-    ctx.fillRect(850, footerY - 8, 240, 240);
-    ctx.fillStyle = "#f2f7fa";
-    ctx.font = "20px Arial";
-    ctx.fillText("QR no disponible", 870, footerY + 115);
-  }
+  // Keep the complete URL visible, wrapping it across lines when needed.
+  const maxChars = 92;
+  const linkLines = link.match(new RegExp(`.{1,${maxChars}}`, "g")) || [link];
+  linkLines.slice(0, 3).forEach((line, index) => ctx.fillText(line, 82, footerY + 43 + index * 30));
   ctx.fillStyle = "#91a6b5";
   ctx.font = "24px Arial";
   ctx.fillText("Creado por wWizardXx  ·  Halo Infinite Ranked Arena", 82, 1810);
@@ -382,7 +376,7 @@ async function createResultImage() {
   const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
   if (!blob) throw new Error("No se pudo crear la imagen.");
   const file = new File([blob], "halo-ranked-draw.png", { type: "image/png" });
-  const shareText = `Este es el enlace de este sorteo específico de Halo Infinite Ranked Arena:\n${link}`;
+  const shareText = buildShareMessage(latestDraw);
   if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
     await navigator.share({ title: "Sorteo específico · Halo Infinite Ranked Arena", text: shareText, files: [file] });
     setStatus("Imagen y enlace preparados para compartir.", "success");

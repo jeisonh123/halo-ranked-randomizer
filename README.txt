@@ -44,3 +44,11 @@ La aplicación usa la tabla `public.draws` ya creada en Supabase. Debe tener las
 
 ## Imágenes de mapas
 Las tarjetas intentan cargar capturas externas. Si una fuente no responde, se muestra la miniatura SVG local de respaldo. Las imágenes pertenecen a sus respectivos titulares y se enlazan desde sus fuentes originales.
+
+
+ACTUALIZACIÓN
+- Los botones de compartir sorteo y compartir imagen usan el mismo icono y estilo.
+- El mensaje de ambos botones es idéntico e incluye la etiqueta "Ver sorteo".
+- La imagen generada ya no contiene código QR; muestra el enlace visible.
+- Las imágenes de mapas se cargan exclusivamente desde assets/maps con nombres locales.
+- Faltan por incorporar las ocho imágenes reales: revisa assets/maps/IMAGENES_PENDIENTES.txt.
