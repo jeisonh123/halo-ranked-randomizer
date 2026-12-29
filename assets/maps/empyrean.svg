@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 330">
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4a293d"/><stop offset="1" stop-color="#101923"/></linearGradient>
+      <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#e09a76" stroke-opacity=".13" stroke-width="1"/></pattern>
+      <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <rect width="500" height="330" fill="url(#bg)"/><rect width="500" height="330" fill="url(#grid)"/>
+    <g fill="#e09a76" fill-opacity=".12" stroke="#e09a76" stroke-width="5" stroke-linejoin="round"><rect x="55" y="55" width="125" height="95" rx="12"/><rect x="300" y="55" width="125" height="95" rx="12"/><rect x="55" y="185" width="125" height="95" rx="12"/><rect x="300" y="185" width="125" height="95" rx="12"/><path d="M180 102H300M180 232H300M117 150V185M362 150V185"/></g>
+    <g fill="none" stroke="#f6d0a6" stroke-width="3" stroke-linecap="round" opacity=".85" filter="url(#glow)">
+      <path d="M250 25V305M25 165H475" stroke-dasharray="4 12" opacity=".5"/>
+      <circle cx="250" cy="165" r="38"/><circle cx="250" cy="165" r="10" fill="#f6d0a6"/>
+    </g>
+    <g fill="#f6d0a6" opacity=".9"><circle cx="75" cy="165" r="5"/><circle cx="425" cy="165" r="5"/></g>
+    <text x="24" y="310" fill="#ffffff" opacity=".78" font-family="Arial,sans-serif" font-size="14" letter-spacing="3">TACTICAL MAP // EMPYREAN</text>
+    </svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 330">
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#123e50"/><stop offset="1" stop-color="#101923"/></linearGradient>
+      <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#27c5d8" stroke-opacity=".13" stroke-width="1"/></pattern>
+      <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <rect width="500" height="330" fill="url(#bg)"/><rect width="500" height="330" fill="url(#grid)"/>
+    <g fill="#27c5d8" fill-opacity=".12" stroke="#27c5d8" stroke-width="5" stroke-linejoin="round"><rect x="55" y="50" width="120" height="105" rx="8"/><rect x="305" y="50" width="120" height="105" rx="8"/><path d="M175 100H305M115 155V220H365V155M175 220V270H305V220"/></g>
+    <g fill="none" stroke="#8debf0" stroke-width="3" stroke-linecap="round" opacity=".85" filter="url(#glow)">
+      <path d="M250 25V305M25 165H475" stroke-dasharray="4 12" opacity=".5"/>
+      <circle cx="250" cy="165" r="38"/><circle cx="250" cy="165" r="10" fill="#8debf0"/>
+    </g>
+    <g fill="#8debf0" opacity=".9"><circle cx="75" cy="165" r="5"/><circle cx="425" cy="165" r="5"/></g>
+    <text x="24" y="310" fill="#ffffff" opacity=".78" font-family="Arial,sans-serif" font-size="14" letter-spacing="3">TACTICAL MAP // AQUARIUS</text>
+    </svg>
