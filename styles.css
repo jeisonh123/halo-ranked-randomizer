@@ -62,3 +62,5 @@ h1{font-size:22px;letter-spacing:1.5px;margin:0;font-weight:800}h1 span{color:#8
 .history-date{font-size:9px;color:var(--muted)}
 .history-empty{margin:0;padding:18px;text-align:center;color:var(--muted);font-size:11px}
 @media(max-width:520px){.history-panel{padding:11px}.history-item{grid-template-columns:75px 1fr}.history-heading{align-items:flex-start;flex-direction:column;gap:4px}}
+
+.image-button svg{width:20px;height:20px;fill:currentColor}
